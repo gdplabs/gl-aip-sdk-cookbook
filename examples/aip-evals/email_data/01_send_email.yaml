@@ -1,0 +1,29 @@
+name: email-inbox-verification
+
+data:
+  - id: tc-send-email-to-real-inbox
+    description: Verify that the email tool sends the requested message.
+    input: >
+      Send an email to ${EMAIL_EVAL_RECIPIENT} with the exact subject
+      "${EMAIL_EVAL_SUBJECT}" and the exact body "This is a real inbox
+      verification message from the AIP evaluation cookbook." Use the email
+      tool exactly once and do not ask for confirmation.
+    expected_output: >
+      The response confirms that the email was sent to ${EMAIL_EVAL_RECIPIENT}
+      with subject "${EMAIL_EVAL_SUBJECT}" and summarizes the outcome.
+    expected_tools:
+      - name: google_mail_send_email_tool
+
+evaluators:
+  - class_name: CompositeEvaluator
+    name: email-delivery-quality
+    metrics:
+      - class_name: DeepEvalToolCorrectnessMetric
+        threshold: 0.5
+        should_exact_match: true
+      - class_path: metrics.email_inbox_verification.EmailInboxVerificationMetric
+      - class_name: GEvalCompletenessMetric
+        threshold: 0.5
+        models:
+          - model_id: openai/gpt-4o-mini
+            credentials: ${OPENAI_API_KEY}
