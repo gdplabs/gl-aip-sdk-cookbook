@@ -24,5 +24,5 @@ def build_research_agent(*, model: str, web_search_tools: Sequence[BaseTool]) ->
             "The tools return mock fixtures; describe them as mock sources."
         ),
         "model": model,
-        "tools": [KnowledgeBaseSearchTool(), *web_search_tools],
+        "tools": [KnowledgeBaseSearchTool(max_results_cap=2), *web_search_tools],
     }

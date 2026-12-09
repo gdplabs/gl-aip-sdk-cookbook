@@ -58,6 +58,13 @@ class KnowledgeBaseSearchTool(BaseTool):
     name: str = "knowledge_base_search"
     description: str = "Search the mock knowledge base for evidence relevant to a research question."
     args_schema: type[BaseModel] = KnowledgeBaseSearchInput
+    max_results_cap: int = Field(
+        default=5,
+        ge=1,
+        le=5,
+        exclude=True,
+        description="Hard cap on the number of mock documents this tool can return",
+    )
 
     def _run(self, query: str, max_results: int = 3, **_: Any) -> str:
         """Return fixture documents ranked by simple tag overlap."""
@@ -72,6 +79,7 @@ class KnowledgeBaseSearchTool(BaseTool):
             key=lambda document: len(terms.intersection(document["tags"])),
             reverse=True,
         )
+        result_limit = min(max_results, self.max_results_cap)
         results = [
             {
                 "title": document["title"],
@@ -79,6 +87,6 @@ class KnowledgeBaseSearchTool(BaseTool):
                 "url": document["url"],
                 "source_type": "mock knowledge base",
             }
-            for document in ranked[:max_results]
+            for document in ranked[:result_limit]
         ]
         return json.dumps({"mock": True, "query": query, "results": results}, indent=2)

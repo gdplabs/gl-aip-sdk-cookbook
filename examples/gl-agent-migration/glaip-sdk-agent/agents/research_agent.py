@@ -33,5 +33,6 @@ def build_research_agent(*, model: str, token: str) -> Agent:
         ),
         model=model,
         tools=[KnowledgeBaseSearchTool],
+        tool_configs={KnowledgeBaseSearchTool: {"max_results_cap": 2}},
         mcps=[web_search_mcp],
     )

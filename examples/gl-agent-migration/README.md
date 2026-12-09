@@ -76,6 +76,12 @@ The gl-agent example uses DeepAgents' `FilesystemBackend`, rooted at
 `gl-agent-agent/`, to load the skill from disk. Its file tools are limited to
 that root in virtual mode; the example does not grant shell execution.
 
+Both implementations cap knowledge-base results at two. The glaip-sdk
+research agent sets `max_results_cap` through `Agent.tool_configs`; the
+gl-agent research subagent configures it on the `KnowledgeBaseSearchTool`
+instance before adding that instance to `tools`. In both cases, the tool
+enforces the cap even if the model requests more results.
+
 ## Layout
 
 ```text

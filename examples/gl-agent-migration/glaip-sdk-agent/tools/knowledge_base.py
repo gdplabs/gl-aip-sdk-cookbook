@@ -6,6 +6,7 @@ import json
 import re
 from typing import Any
 
+from langchain_core.runnables import RunnableConfig
 from langchain_core.tools import BaseTool
 from pydantic import BaseModel, Field
 
@@ -52,14 +53,32 @@ class KnowledgeBaseSearchInput(BaseModel):
     max_results: int = Field(default=3, ge=1, le=5, description="Maximum number of mock documents to return")
 
 
+class KnowledgeBaseSearchToolConfig(BaseModel):
+    """Agent-level configuration for the knowledge-base search tool."""
+
+    max_results_cap: int = Field(
+        default=5,
+        ge=1,
+        le=5,
+        description="Hard cap on the number of mock documents this tool can return",
+    )
+
+
 class KnowledgeBaseSearchTool(BaseTool):
     """Search a small, fixed knowledge base and return matching mock documents."""
 
     name: str = "knowledge_base_search"
     description: str = "Search the mock knowledge base for evidence relevant to a research question."
     args_schema: type[BaseModel] = KnowledgeBaseSearchInput
+    tool_config_schema: type[BaseModel] = KnowledgeBaseSearchToolConfig
 
-    def _run(self, query: str, max_results: int = 3, **_: Any) -> str:
+    def _run(
+        self,
+        query: str,
+        max_results: int = 3,
+        config: RunnableConfig | None = None,
+        **_: Any,
+    ) -> str:
         """Return fixture documents ranked by simple tag overlap."""
         terms = {
             term
@@ -72,6 +91,9 @@ class KnowledgeBaseSearchTool(BaseTool):
             key=lambda document: len(terms.intersection(document["tags"])),
             reverse=True,
         )
+        get_tool_config = getattr(self, "get_tool_config", None)
+        tool_config = get_tool_config(config) if callable(get_tool_config) else None
+        result_limit = min(max_results, tool_config.max_results_cap) if tool_config else max_results
         results = [
             {
                 "title": document["title"],
@@ -79,6 +101,6 @@ class KnowledgeBaseSearchTool(BaseTool):
                 "url": document["url"],
                 "source_type": "mock knowledge base",
             }
-            for document in ranked[:max_results]
+            for document in ranked[:result_limit]
         ]
         return json.dumps({"mock": True, "query": query, "results": results}, indent=2)
