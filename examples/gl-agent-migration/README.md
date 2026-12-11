@@ -1,99 +1,98 @@
-# GL Agent Migration Examples
+# GL Agent Capability Examples
 
-This folder compares building the same research coordinator with `glaip-sdk`
-and `gl-agent`. The implementations are in `glaip-sdk-agent/` and
-`gl-agent-agent/`.
+This project demonstrates individual agent-building capabilities side by side
+with `glaip-sdk`, `gl-agent`, and direct DeepAgents. Each numbered folder focuses
+on one capability; reusable fixtures and assets live in `shared/`.
 
-Each implementation has a coordinator in its `main.py` and two subagents in
-its `agents/` folder:
+| Folder | Capability | Shared components used |
+| --- | --- | --- |
+| `01_agent_definition/` | Minimal agent definition and run | — |
+| `02_custom_tools/` | Attach a custom knowledge-base tool | `shared/tools/knowledge_base.py` |
+| `03_tool_configuration/` | Set a per-tool result cap | Shared knowledge-base tool |
+| `04_subagents/` | Coordinate research and report-writing subagents | Shared knowledge-base tool |
+| `05_skills/` | Apply the Markdown report-format skill | `shared/skills/research-report-format/` |
+| `06_mcp_integrations/` | Connect to an authenticated HTTP MCP server | `shared/mcp_servers/mock_web_search.py` |
 
-- **Research agent** retrieves fixture-backed knowledge base entries and calls
-  a mock web search MCP server.
-- **Report agent** turns the research into a report using the local
-  `research-report-format` skill.
+Each numbered folder has `glaip_sdk/`, `gl_agent/`, and `deepagents/`
+subfolders containing its own `main.py`. The latter calls
+`deepagents.create_deep_agent` directly. The subagent examples keep each
+implementation's subagent definitions in its local `agents/` folder.
 
-The MCP server returns fixed sample results and does not access the public
-internet. Its shared bearer token is configured in `.env.example`; the OpenAI
-API key is the only external service credential needed.
-
-## Run the glaip-sdk example
+## Setup
 
 Use Python 3.12 or 3.13. From this directory:
 
 ```bash
 cp .env.example .env
-# Set OPENAI_API_KEY; keep MOCK_MCP_TOKEN the same for the server and agent.
-# OPENAI_MODEL configures glaip-sdk; GL_AGENT_OPENAI_MODEL uses provider:model syntax.
-uv sync
-```
-
-Start the mock MCP server in one terminal:
-
-```bash
-uv run python mcp-servers/mock_web_search.py
-```
-
-Then run the coordinator in another terminal:
-
-```bash
-uv run python glaip-sdk-agent/main.py
-```
-
-The research question is hardcoded in `main.py`. The example uses
-`Agent.run(local=True)` and a bearer-protected HTTP MCP server, so it runs in
-the local glaip-sdk runtime and does not need AIP server credentials. The model
-request still uses the OpenAI API. The MCP token is a pre-shared demo token; it
-is not an OAuth login flow.
-
-## Run the gl-agent example
-
-Install the optional gl-agent dependencies from this directory:
-
-```bash
+# Set OPENAI_API_KEY and choose the model values if needed.
+# MOCK_MCP_TOKEN is a pre-shared local demo token, not an OAuth login flow.
 uv sync --extra gl-agent
 ```
 
-Start the same mock MCP server in one terminal:
+Run any example from this directory. The `PYTHONPATH=.` prefix makes the
+`shared` package importable from each numbered folder:
 
 ```bash
-uv run --extra gl-agent python mcp-servers/mock_web_search.py
+PYTHONPATH=. uv run python 01_agent_definition/glaip_sdk/main.py
+PYTHONPATH=. uv run --extra gl-agent python 01_agent_definition/gl_agent/main.py
+PYTHONPATH=. uv run --extra gl-agent python 01_agent_definition/deepagents/main.py
 ```
 
-Then run the coordinator in another terminal:
+Replace the paths above to run a different capability. The GLAIP SDK uses
+`OPENAI_MODEL` (`openai/gpt-4.1-mini` by default); gl-agent uses
+`GL_AGENT_OPENAI_MODEL`; direct DeepAgents uses `DEEPAGENTS_OPENAI_MODEL` when
+set, otherwise it falls back to `GL_AGENT_OPENAI_MODEL`.
+
+## Run examples that use MCP
+
+The mock MCP server returns fixed results and does not access the public
+internet. Start it in one terminal from this directory:
 
 ```bash
-uv run --extra gl-agent python gl-agent-agent/main.py
+PYTHONPATH=. uv run python shared/mcp_servers/mock_web_search.py
 ```
 
-The `gl-agent-agent` implementation wraps a DeepAgents graph with
-`gl_agent.Agent`. Its coordinator delegates to the research and report
-subagents; the report subagent loads the same Markdown format skill as the
-glaip-sdk example. Both implementations use the fixture-backed knowledge base
-tool and the authenticated Streamable HTTP MCP server. The `gl-agent-binary`
-package is pinned to the currently published pre-release.
+In another terminal, run `06_mcp_integrations`:
 
-The gl-agent example uses DeepAgents' `FilesystemBackend`, rooted at
-`gl-agent-agent/`, to load the skill from disk. Its file tools are limited to
-that root in virtual mode; the example does not grant shell execution.
-
-Both implementations cap knowledge-base results at two. The glaip-sdk
-research agent sets `max_results_cap` through `Agent.tool_configs`; the
-gl-agent research subagent configures it on the `KnowledgeBaseSearchTool`
-instance before adding that instance to `tools`. In both cases, the tool
-enforces the cap even if the model requests more results.
-
-## Layout
-
-```text
-gl-agent-migration/
-├── glaip-sdk-agent/       # glaip-sdk implementation
-│   ├── agents/            # research and report subagents
-│   └── main.py            # coordinator and hardcoded sample query
-├── gl-agent-agent/        # gl-agent / DeepAgents implementation
-│   ├── agents/            # research and report subagents
-│   ├── skills/            # report-format skill
-│   └── main.py            # coordinator and hardcoded sample query
-├── mcp-servers/           # mock MCP server(s) shared by both implementations
-├── .env.example
-└── pyproject.toml
+```bash
+PYTHONPATH=. uv run python 06_mcp_integrations/glaip_sdk/main.py
+PYTHONPATH=. uv run --extra gl-agent python 06_mcp_integrations/gl_agent/main.py
+PYTHONPATH=. uv run --extra gl-agent python 06_mcp_integrations/deepagents/main.py
 ```
+
+The GLAIP SDK example attaches an `MCP` definition to the agent. Both
+DeepAgents-based examples use `MultiServerMCPClient` to discover LangChain tools
+from the same Streamable HTTP server.
+
+## Run the subagent example
+
+The subagent example needs only the OpenAI key; it uses the shared mock
+knowledge-base tool and does not start an MCP server:
+
+```bash
+PYTHONPATH=. uv run python 04_subagents/glaip_sdk/main.py
+PYTHONPATH=. uv run --extra gl-agent python 04_subagents/gl_agent/main.py
+PYTHONPATH=. uv run --extra gl-agent python 04_subagents/deepagents/main.py
+```
+
+## What the examples show
+
+- **Agent definition:** `glaip_sdk.Agent` with `instruction`,
+  `gl_agent.Agent` with `system_prompt`, and `deepagents.create_deep_agent`
+  called directly.
+- **Custom tools:** the same LangChain `BaseTool` implementation is reused.
+- **Tool configuration:** GLAIP sets `max_results_cap` through `tool_configs`;
+  both DeepAgents-based examples set it on the tool instance. All three enforce
+  the cap even when the model asks for more results.
+- **Subagents:** each coordinator delegates evidence gathering to a research
+  agent using the shared knowledge-base tool, then passes its evidence to a
+  report agent. The Markdown format instructions are inline in the report
+  agent's prompt.
+- **Skills:** GLAIP loads the Markdown skill with `Skill.from_path`; both
+  DeepAgents-based examples read it through a filesystem backend.
+- **MCP:** all three connect to one shared bearer-protected mock server.
+
+For both DeepAgents-based skill examples, `FilesystemBackend` is rooted at
+`shared/` in virtual mode. The model can read the shared skill without shell
+access. The existing `gl-agent` optional dependency includes `deepagents`, so
+the direct DeepAgents examples use the same `--extra gl-agent` install.

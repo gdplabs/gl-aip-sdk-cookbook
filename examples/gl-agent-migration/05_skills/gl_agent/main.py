@@ -1,0 +1,40 @@
+"""Attach the shared Markdown report-format skill to a gl-agent."""
+
+from __future__ import annotations
+
+import os
+
+from deepagents.backends import FilesystemBackend
+from gl_agent import Agent
+
+from shared.config import SHARED_ROOT, load_example_environment, require_environment_variable
+
+
+SAMPLE_EVIDENCE = (
+    "Topic: hybrid retrieval for RAG. Evidence: combining semantic vector retrieval "
+    "with keyword search can improve coverage for conceptual and exact-term queries. "
+    "Source title: Hybrid retrieval patterns for RAG (mock note). "
+    "Source URL: https://knowledge.example.test/rag/hybrid-retrieval. "
+    "Source type: mock knowledge base."
+)
+
+
+def main() -> None:
+    """Write a report from supplied evidence using the shared skill."""
+    load_example_environment()
+    require_environment_variable("OPENAI_API_KEY")
+    model = os.getenv("GL_AGENT_OPENAI_MODEL", "openai:gpt-4.1-mini")
+
+    agent = Agent(
+        name="skills-example",
+        model=model,
+        system_prompt="Write a Markdown report from the supplied evidence. Follow the attached skill exactly.",
+        backend=FilesystemBackend(root_dir=SHARED_ROOT, virtual_mode=True),
+        skills=["/skills"],
+    )
+    result = agent.run_sync(SAMPLE_EVIDENCE)
+    print(result.answer)
+
+
+if __name__ == "__main__":
+    main()
