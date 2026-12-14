@@ -17,6 +17,9 @@ gl-agent = [
     "langchain-mcp-adapters>=0.1.14,<0.2.0",
     "langchain-openai>=1.8.8,<2.0.0",
 ]
+openrouter = [
+    "langchain-openrouter>=0.3.0,<0.4.0",
+]
 
 [tool.uv]
 package = false

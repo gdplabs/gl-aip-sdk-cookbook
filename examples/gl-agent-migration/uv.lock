@@ -1285,6 +1285,9 @@ gl-agent = [
     { name = "langchain-mcp-adapters" },
     { name = "langchain-openai" },
 ]
+openrouter = [
+    { name = "langchain-openrouter" },
+]
 
 [package.metadata]
 requires-dist = [
@@ -1294,10 +1297,11 @@ requires-dist = [
     { name = "langchain-core", specifier = ">=1.3.3,<2.0.0" },
     { name = "langchain-mcp-adapters", marker = "extra == 'gl-agent'", specifier = ">=0.1.14,<0.2.0" },
     { name = "langchain-openai", marker = "extra == 'gl-agent'", specifier = ">=1.8.8,<2.0.0" },
+    { name = "langchain-openrouter", marker = "extra == 'openrouter'", specifier = ">=0.3.0,<0.4.0" },
     { name = "mcp", specifier = ">=1.29.1,<2.0.0" },
     { name = "python-dotenv", specifier = ">=1.1.1,<2.0.0" },
 ]
-provides-extras = ["gl-agent"]
+provides-extras = ["gl-agent", "openrouter"]
 
 [[package]]
 name = "gl-browser-use-binary"
@@ -2224,6 +2228,15 @@ wheels = [
 ]
 
 [[package]]
+name = "jsonpath-python"
+version = "1.1.6"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/98/18/4ca8742534a5993ff383f7602e325ce2d5d7cc93d72ac5e1cdedbea8a458/jsonpath_python-1.1.6.tar.gz", hash = "sha256:dded9932b4ec41fb8726e09c83afa4e6be618f938c2db287cc2a81723c639671", size = 88178, upload-time = "2026-05-07T01:26:34.482Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/55/8a/1270a6803bd821cbfcdda387eaa13cb41a7b1f7b9bd145979b3bfb9d6cb7/jsonpath_python-1.1.6-py3-none-any.whl", hash = "sha256:a1c50afd8d3fbbaf47a4873bc890dcb3c15da96f5c020327977d844d8731a2d4", size = 14453, upload-time = "2026-05-07T01:26:33.306Z" },
+]
+
+[[package]]
 name = "jsonpointer"
 version = "3.12"
 source = { registry = "https://pypi.org/simple" }
@@ -2465,6 +2478,19 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/9a/73/78eeb8f3d6e12e78002c6a61194b4533127eb75e728efa1b51b09a15730c/langchain_openai-1.8.8.tar.gz", hash = "sha256:718047382772547b45e240aa05300aabd4545f579559806f18fd2a8b1618c2e7", size = 2816481, upload-time = "2026-12-07T18:27:24.37Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/d1/59/fdd1017e610c25b13169781245ceac0171ab6cbce98b8d03de2ce1fb77a8/langchain_openai-1.8.8-py3-none-any.whl", hash = "sha256:543a892f7a78d70221acfca7f515482ac7ba1200366fb6f7da75814d272bbf68", size = 159567, upload-time = "2026-12-07T18:27:23.037Z" },
+]
+
+[[package]]
+name = "langchain-openrouter"
+version = "0.3.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "langchain-core" },
+    { name = "openrouter" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/81/bc/71a55fbc2c0f987e7a0116b4ea278c4e34ff8effc7d7144c40d9c9acba1a/langchain_openrouter-0.3.0.tar.gz", hash = "sha256:673f00f19ff34e1d173b9d4b2269e525c4971c2a405f8a56cc63aeb46f80b02e", size = 159616, upload-time = "2026-11-19T15:03:05.778Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/91/db/4459e08ce4789c12df13dcb09df61932fd92055c4c9e06d894b819d3f63b/langchain_openrouter-0.3.0-py3-none-any.whl", hash = "sha256:9bf007157ca80d21f7ded48afab803064a2f51a71d3d28d600b8076f62911552", size = 30583, upload-time = "2026-11-19T15:03:04.663Z" },
 ]
 
 [[package]]
@@ -3062,6 +3088,21 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/3d/f9/88d94a75de065ea32619465d2f77b29a0469500e99012523b91cc4141cd1/openpyxl-3.1.5.tar.gz", hash = "sha256:cf0e3cf56142039133628b5acffe8ef0c12bc902d2aadd3e0fe5878dc08d1050", size = 186464, upload-time = "2024-06-28T14:03:44.161Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/c0/da/977ded879c29cbd04de313843e76868e6e13408a94ed6b987245dc7c8506/openpyxl-3.1.5-py2.py3-none-any.whl", hash = "sha256:5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2", size = 250910, upload-time = "2024-06-28T14:03:41.161Z" },
+]
+
+[[package]]
+name = "openrouter"
+version = "1.3.276"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "httpcore" },
+    { name = "httpx" },
+    { name = "jsonpath-python" },
+    { name = "pydantic" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/70/a5/37032ce7e19eb755f04649245181e0ebf9a7b94b0eb58b9721bef2c8b5fe/openrouter-1.3.276.tar.gz", hash = "sha256:55c9147eac2f2d41c407bfae05d6d9526d6b5d33ce2617c687fb64bddd52b4b0", size = 769222, upload-time = "2026-12-11T03:34:14.243Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/4a/4a/4614edc5599d7f6c1af338985d4bfdec6d17375313850b15cec8657e987f/openrouter-1.3.276-py3-none-any.whl", hash = "sha256:2363ecc4c1692c1be1f8bd562f6776de667744c5a5f38ef20eb5e7f0234b2aab", size = 1647544, upload-time = "2026-12-11T03:34:12.609Z" },
 ]
 
 [[package]]
