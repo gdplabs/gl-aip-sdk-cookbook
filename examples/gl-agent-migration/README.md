@@ -18,6 +18,9 @@ on one capability; reusable fixtures and assets live in `shared/`.
 | `10_model_fallbacks/` | Fall back to another model when the primary model fails | — |
 | `11_vision/` | Inspect an image through each framework's vision path | `shared/images/shared.jpeg` |
 | `12_file_reading/` | Read a local text file with the filesystem tool | `shared/files/urban_tree_pilot.txt` |
+| `13_tool_output_eviction/` | Find a record inside an oversized tool result | `shared/tools/large_order_search.py` |
+| `14_artifacts/` | Return a generated report as an artifact and print it | — |
+| `15_pii_masking/` | Mask PII in agent interactions and restore values for the final reply | `shared/tools/mock_contact_lookup.py` |
 
 The examples generally have `glaip_sdk/`, `gl_agent/`, and `deepagents/`
 subfolders containing their own `main.py`. The `deepagents/` examples call
@@ -32,8 +35,12 @@ Use Python 3.12 or 3.13. From this directory:
 cp .env.example .env
 # Set OPENAI_API_KEY and choose the model values if needed.
 # MOCK_MCP_TOKEN is a pre-shared local demo token, not an OAuth login flow.
-uv sync --extra gl-agent
+uv sync --extra gl-agent --extra pii-masking
 ```
+
+The GLAIP SDK's `local` extra adds browser and document-loader integrations;
+these examples do not use them, so the project leaves that extra out to keep
+the GL Agent privacy dependencies compatible in the same environment.
 
 The OpenRouter provider-routing examples also need the OpenRouter integration
 package. Add `--extra openrouter` when running them, and set
@@ -176,6 +183,58 @@ GLAIP SDK uses `LocalDiskConfig` rooted at `shared/`; DeepAgents uses
 path `/files/urban_tree_pilot.txt`. gl-agent wraps the same DeepAgents graph.
 The GLAIP local disk filesystem keeps command execution disabled by default.
 
+## Run the tool-output eviction examples
+
+Both examples use the shared order-search tool, which returns 1,000 mock
+records. The requested order is in the middle of the result so the agent must
+read the evicted file instead of relying on the preview.
+
+```bash
+PYTHONPATH=. uv run python 13_tool_output_eviction/glaip_sdk/main.py
+PYTHONPATH=. uv run --extra gl-agent python 13_tool_output_eviction/gl_agent/main.py
+```
+
+GLAIP SDK enables its filesystem middleware with `filesystem=True`; oversized
+tool output is saved automatically and can be read with character pagination.
+The GL Agent example adds `ToolOutputFormatterMiddleware` for this tool, then
+uses DeepAgents' large-result file and line-based `read_file` pagination.
+
+## Run the artifact examples
+
+Each custom tool creates a mock Markdown report separately from its text reply.
+The scripts print the retrieved report in the terminal; they do not write it to disk.
+
+```bash
+PYTHONPATH=. uv run python 14_artifacts/glaip_sdk/main.py
+PYTHONPATH=. uv run --extra gl-agent --extra openrouter python 14_artifacts/gl_agent/main.py
+```
+
+The GLAIP SDK sample uses `OPENROUTER_API_KEY` and `OPENROUTER_MODEL`, then
+uses `trace=True` to read artifact records from `AgentRunResult.events`.
+The GL Agent sample uses `GL_AGENT_OPENAI_MODEL` and collects its `ToolArtifact`
+files with `ArtifactCallbackHandler`. Both decode and print the file contents;
+the GL Agent sample constructs the agent directly with `create_deep_agent`.
+
+## Run the PII-masking examples
+
+These examples use synthetic names and email addresses with a mock contact
+lookup tool. Set `NER_API_URL` to the GDPLabs NER `/analyze` endpoint and
+`NER_API_KEY` to its API key in `.env` before running them:
+
+```bash
+PYTHONPATH=. uv run python 15_pii_masking/glaip_sdk/main.py
+PYTHONPATH=. uv run --extra gl-agent --extra pii-masking python 15_pii_masking/gl_agent/main.py
+```
+
+GLAIP SDK enables masking through `agent_config={"enable_pii": True}`. GL
+Agent uses `PrivacyMiddleware` with a `TextAnalyzer` that includes
+`GDPLabsNerApiRemoteRecognizer`, so it detects names and organizations in
+addition to pattern-based values such as email addresses. The GL Agent sample
+allows the mock lookup tool to receive the original contact email; the model
+receives masked tool results and the final reply is restored. The remote NER
+recognizer sends the original text to the configured NER endpoint for
+detection.
+
 ## Run the subagent example
 
 The subagent example needs only the OpenAI key; it uses the shared mock
@@ -218,6 +277,15 @@ PYTHONPATH=. uv run --extra gl-agent python 04_subagents/deepagents/main.py
   content to a vision-capable model.
 - **File reading:** all three agents use `read_file` to read the same local
   text fixture and answer one question from its contents.
+- **Tool-output eviction:** GLAIP SDK uses its filesystem middleware to save
+  oversized tool results automatically; gl-agent adds
+  `ToolOutputFormatterMiddleware` so its saved result can be paged by lines.
+- **Artifacts:** GLAIP SDK exposes tool-generated files in the traced run's
+  final event; the direct DeepAgents example uses GL Agent's
+  `ToolArtifact` and `ArtifactCallbackHandler` to retrieve and print its file.
+- **PII masking:** GLAIP SDK enables local masking through `enable_pii`; GL
+  Agent uses `PrivacyMiddleware` and a GDPLabs remote NER recognizer in its
+  `TextAnalyzer`.
 
 For both DeepAgents-based skill examples, `FilesystemBackend` is rooted at
 `shared/` in virtual mode. The model can read the shared skill without shell
