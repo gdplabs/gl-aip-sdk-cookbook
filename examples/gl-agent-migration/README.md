@@ -251,9 +251,10 @@ Both scripts ask for the same contact card and print the returned UI payload.
 The GLAIP SDK example uses `OPENROUTER_MODEL` and `OPENROUTER_API_KEY`; the
 GL Agent example reads its model from `GL_AGENT_OPENAI_MODEL`.
 GLAIP SDK reads `metadata.a2ui_content` from the final response event using
-schema 0.9. GL Agent reads `response_metadata["a2ui"]` from the final message;
-its default schema is 1.0. These are structured payloads for a frontend A2UI
-renderer, not rendered HTML. See the [GLAIP SDK A2UI guide](https://github.com/GDP-ADMIN/gl-sdk/blob/docs/gitbook-sync/gitbook/gl-ai-agent-package/guides/a2ui.md)
+schema 0.9. GL Agent reads `response_metadata["a2ui"]` from the final message
+and is configured to use schema 0.9 as well. GL Agent marks this version as
+legacy compatibility and emits a `FutureWarning`. These are structured
+payloads for a frontend A2UI renderer, not rendered HTML. See the [GLAIP SDK A2UI guide](https://github.com/GDP-ADMIN/gl-sdk/blob/docs/gitbook-sync/gitbook/gl-ai-agent-package/guides/a2ui.md)
 and [GL Agent A2UI guide](https://github.com/GDP-ADMIN/gl-sdk/blob/docs/gitbook-sync/gitbook/gl-agent/guides/return-structured-ui-with-a2ui.md)
 for schema and catalog details. Run the two commands separately: their A2UI
 extras require different, incompatible `a2ui-agent-sdk` versions.

@@ -5,7 +5,7 @@ from __future__ import annotations
 import os
 
 from deepagents import create_deep_agent
-from gl_agent.middleware import A2UIMiddleware
+from gl_agent.middleware.a2ui import A2UIMiddleware, A2UISchemaVersion
 
 from shared.config import load_example_environment
 
@@ -20,7 +20,7 @@ def main() -> None:
 
     agent = create_deep_agent(
         model=model,
-        middleware=[A2UIMiddleware()],
+        middleware=[A2UIMiddleware(schema_version=A2UISchemaVersion.V0_9)],
     )
     result = agent.invoke({"messages": [("user", QUERY)]})
     print(result["messages"][-1].response_metadata["a2ui"])
