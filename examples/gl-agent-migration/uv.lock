@@ -5,6 +5,10 @@ resolution-markers = [
     "python_full_version >= '3.13'",
     "python_full_version < '3.13'",
 ]
+conflicts = [[
+    { package = "gl-agent-migration", extra = "a2ui" },
+    { package = "gl-agent-migration", extra = "glaip-a2ui" },
+]]
 
 [[package]]
 name = "a2a-sdk"
@@ -20,6 +24,86 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/be/97/a6840e01795b182ce751ca165430d46459927cde9bfab838087cbb24aef7/a2a_sdk-0.3.26.tar.gz", hash = "sha256:44068e2d037afbb07ab899267439e9bc7eaa7ac2af94f1e8b239933c993ad52d", size = 274598, upload-time = "2026-04-09T15:21:13.902Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/dd/d5/51f4ee1bf3b736add42a542d3c8a3fd3fa85f3d36c17972127defc46c26f/a2a_sdk-0.3.26-py3-none-any.whl", hash = "sha256:754e0573f6d33b225c1d8d51f640efa69cbbed7bdfb06ce9c3540ea9f58d4a91", size = 151016, upload-time = "2026-04-09T15:21:12.35Z" },
+]
+
+[[package]]
+name = "a2ui-agent-sdk"
+version = "0.11.0"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.13'",
+    "python_full_version < '3.13'",
+]
+dependencies = [
+    { name = "a2ui-core", version = "0.6.0", source = { registry = "https://pypi.org/simple" } },
+    { name = "antlr4-python3-runtime" },
+    { name = "jsonschema" },
+    { name = "pydantic" },
+    { name = "pyyaml" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/ff/dc/43f4206c2a9419139b20aeb9a6565d478442e3d1971e61f89e5676598c8d/a2ui_agent_sdk-0.11.0.tar.gz", hash = "sha256:9e922ade1747e29bb3fc6e41c3a30dc7cc99eb4ffd81c89f68dc59dd6dfe778c", size = 505463, upload-time = "2026-11-10T22:20:48.215Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/60/90/acdbfdca50c931aa678fc0814cb70224c1be06c2135f65dfd237dfddda71/a2ui_agent_sdk-0.11.0-py3-none-any.whl", hash = "sha256:39f297396a5c242d98412046c2f68fd804e82679153299f243364b4792b1e94e", size = 358090, upload-time = "2026-11-10T22:20:43.505Z" },
+]
+
+[[package]]
+name = "a2ui-agent-sdk"
+version = "0.14.1"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.13'",
+    "python_full_version < '3.13'",
+]
+dependencies = [
+    { name = "a2ui-core", version = "0.9.0", source = { registry = "https://pypi.org/simple" } },
+    { name = "antlr4-python3-runtime" },
+    { name = "jsonschema" },
+    { name = "pydantic" },
+    { name = "pyyaml" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/10/28/21b8ef783696546d36a492863b92dd4177b8650a24b7bf1f7fe4de5e7751/a2ui_agent_sdk-0.14.1.tar.gz", hash = "sha256:e4371bd668dd9187a416c919f095931a3331ffcb6ca8b08f95cb41dec64a850b", size = 563364, upload-time = "2026-12-11T17:36:37.092Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ed/e7/30ac66cb6797fad9f7c9f4f8439c7b8c95d970b2a9f035ad1d2c501142b4/a2ui_agent_sdk-0.14.1-py3-none-any.whl", hash = "sha256:f7817cdb9dffc9859b4101e2fca3fe2b16ef4eb74c0d30995612ca0f15675778", size = 388239, upload-time = "2026-12-11T17:36:33.804Z" },
+]
+
+[[package]]
+name = "a2ui-core"
+version = "0.6.0"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.13'",
+    "python_full_version < '3.13'",
+]
+dependencies = [
+    { name = "babel" },
+    { name = "jsonschema" },
+    { name = "pydantic" },
+    { name = "referencing" },
+    { name = "regex" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/c7/69/616c649b2acecaf30e7ebd8841fd27a9bb98443d61a048dd2a83fe6d9b6f/a2ui_core-0.6.0.tar.gz", hash = "sha256:c1d149f698981f2cf525b7d409a7873a9a7b8b6c46ab190a393370ce4dcd04b5", size = 408230, upload-time = "2026-11-10T22:20:47.17Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/24/b5/418cfb670f9d3e9920cda90029a6ec45768f4f7e83905faa7b9c9d6e6090/a2ui_core-0.6.0-py3-none-any.whl", hash = "sha256:6df953da2848998f24aa4aa7b00ca59ffe560aec3cf9280d2ac680ed29725359", size = 316994, upload-time = "2026-11-10T22:20:41.936Z" },
+]
+
+[[package]]
+name = "a2ui-core"
+version = "0.9.0"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.13'",
+    "python_full_version < '3.13'",
+]
+dependencies = [
+    { name = "babel" },
+    { name = "jsonschema" },
+    { name = "pydantic" },
+    { name = "referencing" },
+    { name = "regex" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/5d/50/b57a13ecb22c67d795f5727d50e005d3a43928021c76eab45bc57e7a2bae/a2ui_core-0.9.0.tar.gz", hash = "sha256:5e94fff371d695bad6f937bb9c53eae1472c6a874a1825ef8f708030f52c37b1", size = 447465, upload-time = "2026-12-09T23:38:37.431Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/8f/91/6e98352940b5e2b03fa892648847fcc4783886b94641703c2e8e58376f20/a2ui_core-0.9.0-py3-none-any.whl", hash = "sha256:1ff8795b1106ed9bb4e9ba48a36af1acd0c07fd188071c4ab19903a301635d51", size = 329648, upload-time = "2026-12-09T23:38:33.365Z" },
 ]
 
 [[package]]
@@ -235,6 +319,9 @@ wheels = [
 ]
 
 [package.optional-dependencies]
+a2ui = [
+    { name = "a2ui-agent-sdk", version = "0.11.0", source = { registry = "https://pypi.org/simple" } },
+]
 skills = [
     { name = "gl-connectors-tools-binary" },
     { name = "gl-skill-binary" },
@@ -281,6 +368,15 @@ wheels = [
 aiohttp = [
     { name = "aiohttp" },
     { name = "httpx-aiohttp" },
+]
+
+[[package]]
+name = "antlr4-python3-runtime"
+version = "4.13.2"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/33/5f/2cdf6f7aca3b20d3f316e9f505292e1f256a32089bd702034c29ebde6242/antlr4_python3_runtime-4.13.2.tar.gz", hash = "sha256:909b647e1d2fc2b70180ac586df3933e38919c85f98ccc656a96cd3f25ef3916", size = 117467, upload-time = "2024-08-03T19:00:12.757Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/89/03/a851e84fcbb85214dc637b6378121ef9a0dd61b4c65264675d8a5c9b1ae7/antlr4_python3_runtime-4.13.2-py3-none-any.whl", hash = "sha256:fe3835eb8d33daece0e799090eda89719dbccee7aa39ef94eed3818cafa5a7e8", size = 144462, upload-time = "2024-08-03T19:00:11.134Z" },
 ]
 
 [[package]]
@@ -398,6 +494,15 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/da/9d/1f48b354b82fa135d388477cd1b11b81bdd4384bd6a42a60808e2ec2d66b/av-16.1.0-cp313-cp313t-musllinux_1_2_aarch64.whl", hash = "sha256:0816143530624a5a93bc5494f8c6eeaf77549b9366709c2ac8566c1e9bff6df5", size = 41764751, upload-time = "2026-01-11T09:58:22.788Z" },
     { url = "https://files.pythonhosted.org/packages/2f/c7/a509801e98db35ec552dd79da7bdbcff7104044bfeb4c7d196c1ce121593/av-16.1.0-cp313-cp313t-musllinux_1_2_x86_64.whl", hash = "sha256:e3a28053af29644696d0c007e897d19b1197585834660a54773e12a40b16974c", size = 43034355, upload-time = "2026-01-11T09:58:26.125Z" },
     { url = "https://files.pythonhosted.org/packages/36/8b/e5f530d9e8f640da5f5c5f681a424c65f9dd171c871cd255d8a861785a6e/av-16.1.0-cp313-cp313t-win_amd64.whl", hash = "sha256:2e3e67144a202b95ed299d165232533989390a9ea3119d37eccec697dc6dbb0c", size = 31947047, upload-time = "2026-01-11T09:58:31.867Z" },
+]
+
+[[package]]
+name = "babel"
+version = "2.19.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/32/44/744169ce3677a541439bc9506ef08bd85674e9d6e3895ebe5a87ff65fb7a/babel-2.19.0.tar.gz", hash = "sha256:fddd2cbbbac7c299af3c2880be23609c331bd94f0912baca6cb0abfe054dfc27", size = 10695455, upload-time = "2026-11-24T20:14:32.427Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/71/3b/ddf4b07be846bfa361683729b5948c9c61a87fbdf09e69540d8e586bb7c5/babel-2.19.0-py3-none-any.whl", hash = "sha256:6d49734aed1d595b2c065d012174df8c83964692f26fc461702281634dd7555b", size = 10983582, upload-time = "2026-11-24T20:14:30.163Z" },
 ]
 
 [[package]]
@@ -962,6 +1067,9 @@ wheels = [
 ]
 
 [package.optional-dependencies]
+a2ui = [
+    { name = "a2ui-agent-sdk", version = "0.14.1", source = { registry = "https://pypi.org/simple" } },
+]
 privacy = [
     { name = "deepagents" },
     { name = "gllm-privacy-binary" },
@@ -982,11 +1090,17 @@ dependencies = [
 ]
 
 [package.optional-dependencies]
+a2ui = [
+    { name = "gl-agent-binary", extra = ["a2ui"], marker = "extra == 'extra-18-gl-agent-migration-a2ui'" },
+]
 gl-agent = [
     { name = "deepagents" },
     { name = "gl-agent-binary" },
     { name = "langchain-mcp-adapters" },
     { name = "langchain-openai" },
+]
+glaip-a2ui = [
+    { name = "aip-agents-binary", extra = ["a2ui"], marker = "extra == 'extra-18-gl-agent-migration-glaip-a2ui'" },
 ]
 openrouter = [
     { name = "langchain-openrouter" },
@@ -998,8 +1112,10 @@ pii-masking = [
 
 [package.metadata]
 requires-dist = [
+    { name = "aip-agents-binary", extras = ["a2ui"], marker = "extra == 'glaip-a2ui'", specifier = ">=0.6.202,<0.7.0" },
     { name = "deepagents", marker = "extra == 'gl-agent'", specifier = ">=0.7.13,<0.8.0" },
     { name = "gl-agent-binary", marker = "extra == 'gl-agent'", specifier = "==0.0.1b6" },
+    { name = "gl-agent-binary", extras = ["a2ui"], marker = "extra == 'a2ui'", specifier = "==0.0.1b6" },
     { name = "gl-agent-binary", extras = ["privacy"], marker = "extra == 'pii-masking'", specifier = "==0.0.1b6" },
     { name = "glaip-sdk", extras = ["skills"], specifier = ">=0.10.4,<0.11.0" },
     { name = "gllm-privacy-binary", marker = "extra == 'pii-masking'", specifier = ">=0.4.39,<0.5.0" },
@@ -1010,7 +1126,7 @@ requires-dist = [
     { name = "mcp", specifier = ">=1.29.1,<2.0.0" },
     { name = "python-dotenv", specifier = ">=1.1.1,<2.0.0" },
 ]
-provides-extras = ["gl-agent", "openrouter", "pii-masking"]
+provides-extras = ["gl-agent", "openrouter", "pii-masking", "a2ui", "glaip-a2ui"]
 
 [[package]]
 name = "gl-connectors-sdk"

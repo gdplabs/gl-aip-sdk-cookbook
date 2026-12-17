@@ -1,0 +1,30 @@
+"""Generate A2UI with GL Agent middleware and print the response metadata."""
+
+from __future__ import annotations
+
+import os
+
+from deepagents import create_deep_agent
+from gl_agent.middleware import A2UIMiddleware
+
+from shared.config import load_example_environment
+
+
+QUERY = "Create an A2UI card titled Hardware support with hardware@example.org as text."
+
+
+def main() -> None:
+    """Invoke the local agent and print its display text and UI batch."""
+    load_example_environment()
+    model = os.getenv("GL_AGENT_OPENAI_MODEL", "openai:gpt-4.1-mini")
+
+    agent = create_deep_agent(
+        model=model,
+        middleware=[A2UIMiddleware()],
+    )
+    result = agent.invoke({"messages": [("user", QUERY)]})
+    print(result["messages"][-1].response_metadata["a2ui"])
+
+
+if __name__ == "__main__":
+    main()

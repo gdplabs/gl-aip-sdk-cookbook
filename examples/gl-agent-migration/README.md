@@ -21,6 +21,7 @@ on one capability; reusable fixtures and assets live in `shared/`.
 | `13_tool_output_eviction/` | Find a record inside an oversized tool result | `shared/tools/large_order_search.py` |
 | `14_artifacts/` | Return a generated report as an artifact and print it | — |
 | `15_pii_masking/` | Mask PII in agent interactions and restore values for the final reply | `shared/tools/mock_contact_lookup.py` |
+| `16_a2ui/` | Generate and retrieve a structured A2UI response | — |
 
 The examples generally have `glaip_sdk/`, `gl_agent/`, and `deepagents/`
 subfolders containing their own `main.py`. The `deepagents/` examples call
@@ -35,7 +36,7 @@ Use Python 3.12 or 3.13. From this directory:
 cp .env.example .env
 # Set OPENAI_API_KEY and choose the model values if needed.
 # MOCK_MCP_TOKEN is a pre-shared local demo token, not an OAuth login flow.
-uv sync --extra gl-agent --extra pii-masking
+uv sync --extra gl-agent --extra pii-masking --extra a2ui
 ```
 
 The GLAIP SDK's `local` extra adds browser and document-loader integrations;
@@ -235,6 +236,28 @@ receives masked tool results and the final reply is restored. The remote NER
 recognizer sends the original text to the configured NER endpoint for
 detection.
 
+## Run the A2UI examples
+
+Both examples run locally. The GLAIP SDK example uses `agent_config.a2ui` and
+reads the payload from the traced run result. The GL Agent example uses
+`create_deep_agent` with `A2UIMiddleware`.
+
+```bash
+PYTHONPATH=. uv run --extra glaip-a2ui python 16_a2ui/glaip_sdk/main.py
+PYTHONPATH=. uv run --extra gl-agent --extra a2ui --extra openrouter python 16_a2ui/gl_agent/main.py
+```
+
+Both scripts ask for the same contact card and print the returned UI payload.
+The GLAIP SDK example uses `OPENROUTER_MODEL` and `OPENROUTER_API_KEY`; the
+GL Agent example reads its model from `GL_AGENT_OPENAI_MODEL`.
+GLAIP SDK reads `metadata.a2ui_content` from the final response event using
+schema 0.9. GL Agent reads `response_metadata["a2ui"]` from the final message;
+its default schema is 1.0. These are structured payloads for a frontend A2UI
+renderer, not rendered HTML. See the [GLAIP SDK A2UI guide](https://github.com/GDP-ADMIN/gl-sdk/blob/docs/gitbook-sync/gitbook/gl-ai-agent-package/guides/a2ui.md)
+and [GL Agent A2UI guide](https://github.com/GDP-ADMIN/gl-sdk/blob/docs/gitbook-sync/gitbook/gl-agent/guides/return-structured-ui-with-a2ui.md)
+for schema and catalog details. Run the two commands separately: their A2UI
+extras require different, incompatible `a2ui-agent-sdk` versions.
+
 ## Run the subagent example
 
 The subagent example needs only the OpenAI key; it uses the shared mock
@@ -286,6 +309,9 @@ PYTHONPATH=. uv run --extra gl-agent python 04_subagents/deepagents/main.py
 - **PII masking:** GLAIP SDK enables local masking through `enable_pii`; GL
   Agent uses `PrivacyMiddleware` and a GDPLabs remote NER recognizer in its
   `TextAnalyzer`.
+- **A2UI:** GLAIP SDK enables A2UI through `agent_config` and reads it from
+  local run event metadata; GL Agent adds `A2UIMiddleware` to a local
+  DeepAgents agent and reads the final message metadata.
 
 For both DeepAgents-based skill examples, `FilesystemBackend` is rooted at
 `shared/` in virtual mode. The model can read the shared skill without shell

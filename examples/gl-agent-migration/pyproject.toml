@@ -24,6 +24,15 @@ pii-masking = [
     "gl-agent-binary[privacy]==0.0.1b6",
     "gllm-privacy-binary>=0.4.39,<0.5.0",
 ]
+a2ui = [
+    "gl-agent-binary[a2ui]==0.0.1b6",
+]
+glaip-a2ui = [
+    "aip-agents-binary[a2ui]>=0.6.202,<0.7.0",
+]
 
 [tool.uv]
 package = false
+conflicts = [
+    [{ extra = "a2ui" }, { extra = "glaip-a2ui" }],
+]
