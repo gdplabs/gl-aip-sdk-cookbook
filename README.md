@@ -12,6 +12,7 @@ Welcome to the **GL AIP Cookbook** - a comprehensive collection of sample code a
 
 - **Default server-backed flows**: `hello-world`, `multi-agent`, `runtime-config`, `modular-tool-integration`, `agent-export-import`
 - **Local-run flows**: `hello-world-local`, `multi-agent-system-patterns`, `tool-state-handoff-local`, `aip-evals`
+- **Framework capability comparison**: `gl-agent-migration` compares `glaip-sdk`, `gl-agent`, and direct `deepagents.create_deep_agent` examples by capability, with shared tools, MCP fixtures and skills.
 
 Each example README contains its own prerequisites and environment configuration.
 
