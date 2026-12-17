@@ -22,6 +22,7 @@ on one capability; reusable fixtures and assets live in `shared/`.
 | `14_artifacts/` | Return a generated report as an artifact and print it | — |
 | `15_pii_masking/` | Mask PII in agent interactions and restore values for the final reply | `shared/tools/mock_contact_lookup.py` |
 | `16_a2ui/` | Generate and retrieve a structured A2UI response | — |
+| `17_human_in_the_loop/` | Pause a sensitive tool call, wait for a decision, and resume after approval | `shared/tools/mock_send_email.py` |
 
 The examples generally have `glaip_sdk/`, `gl_agent/`, and `deepagents/`
 subfolders containing their own `main.py`. The `deepagents/` examples call
@@ -258,6 +259,25 @@ payloads for a frontend A2UI renderer, not rendered HTML. See the [GLAIP SDK A2U
 and [GL Agent A2UI guide](https://github.com/GDP-ADMIN/gl-sdk/blob/docs/gitbook-sync/gitbook/gl-agent/guides/return-structured-ui-with-a2ui.md)
 for schema and catalog details. Run the two commands separately: their A2UI
 extras require different, incompatible `a2ui-agent-sdk` versions.
+
+## Run the human-approval examples
+
+Both examples propose the same mock email. The tool does not send email or
+contact an external service.
+
+```bash
+PYTHONPATH=. uv run python 17_human_in_the_loop/glaip_sdk/main.py
+PYTHONPATH=. uv run --extra gl-agent --extra openrouter python 17_human_in_the_loop/deepagents/main.py
+```
+
+The GLAIP SDK example passes a local `hitl_waiter` that asks for approval and
+returns an explicit `approved` or `rejected` decision. The DeepAgents example
+uses `HumanInTheLoopMiddleware` and an in-memory checkpointer.
+Its async `run_with_approvals` helper displays one pending call, waits for your
+terminal decision, and resumes the same thread. This short example does not
+implement concurrent approvals or approval time limits; the full GL Agent guide
+covers those application patterns. Since gl-agent is built on DeepAgents, this
+direct `create_deep_agent` example also shows its local approval flow.
 
 ## Run the subagent example
 
