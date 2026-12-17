@@ -49,7 +49,10 @@ create_report = CreateReportTool(response_format="content_and_artifact")
 async def main() -> None:
     """Run the agent and save artifacts collected by the callback."""
     load_example_environment()
-    model = os.getenv("GL_AGENT_OPENAI_MODEL", "openai:gpt-4.1-mini")
+    model = os.getenv(
+        "GL_AGENT_OPENAI_MODEL",
+        "openrouter:openai/gpt-6-luna",
+    )
 
     agent = create_deep_agent(
         name="gl-agent-artifact-example",

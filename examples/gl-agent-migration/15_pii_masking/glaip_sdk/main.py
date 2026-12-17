@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-import os
 
 from glaip_sdk import Agent
+from glaip_sdk.models import Model
 
 from shared.config import load_example_environment, require_environment_variable
 from shared.tools.mock_contact_lookup import MockContactLookupTool
@@ -19,10 +19,14 @@ QUERY = (
 def main() -> None:
     """Run a local agent with PII masking enabled."""
     load_example_environment()
-    require_environment_variable("OPENAI_API_KEY")
+    api_key = require_environment_variable("OPENROUTER_API_KEY")
+    model = Model(
+        id="openrouter/openai/gpt-6-luna",
+        credentials=api_key,
+        base_url="https://openrouter.ai/api/v1",
+    )
     require_environment_variable("NER_API_URL")
     require_environment_variable("NER_API_KEY")
-    model = os.getenv("OPENAI_MODEL", "openai/gpt-4.1-mini")
 
     agent = Agent(
         name="glaip-pii-masking-example",

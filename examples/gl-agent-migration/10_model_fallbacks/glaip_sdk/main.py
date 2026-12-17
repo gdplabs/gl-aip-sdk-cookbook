@@ -13,7 +13,7 @@ from shared.config import (
 
 QUERY = "Explain what an AI agent is in one sentence."
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
-FALLBACK_MODEL_NAME = "openai/gpt-4.1-mini"
+FALLBACK_MODEL_NAME = "openai/gpt-6-luna"
 
 
 def main() -> None:

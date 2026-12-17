@@ -22,11 +22,11 @@ QUERY = "Use read_file on /files/urban_tree_pilot.txt to answer: How much cooler
 def main() -> None:
     """Wrap a DeepAgents graph with the gl-agent API."""
     load_example_environment()
-    require_environment_variable("OPENAI_API_KEY")
+    require_environment_variable("OPENROUTER_API_KEY")
     if not FILE_PATH.is_file():
         raise SystemExit(f"Expected the sample text file at {FILE_PATH}.")
 
-    model = os.getenv("GL_AGENT_OPENAI_MODEL", "openai:gpt-4.1-mini")
+    model = os.getenv("GL_AGENT_OPENAI_MODEL", "openrouter:openai/gpt-6-luna")
     graph = create_deep_agent(
         model=model,
         name="gl-agent-file-reading-example",

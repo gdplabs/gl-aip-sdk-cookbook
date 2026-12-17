@@ -22,11 +22,11 @@ QUERY = "Read /images/shared.jpeg and describe the image."
 def main() -> None:
     """Wrap a vision-capable DeepAgents graph with the gl-agent API."""
     load_example_environment()
-    require_environment_variable("OPENAI_API_KEY")
+    require_environment_variable("OPENROUTER_API_KEY")
     if not IMAGE_PATH.is_file():
         raise SystemExit(f"Place an image at {IMAGE_PATH} before running this example.")
 
-    model = os.getenv("GL_AGENT_OPENAI_MODEL", "openai:gpt-4.1-mini")
+    model = os.getenv("GL_AGENT_OPENAI_MODEL", "openrouter:openai/gpt-6-luna")
     graph = create_deep_agent(
         model=model,
         name="gl-agent-vision-example",

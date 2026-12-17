@@ -16,9 +16,9 @@ QUERY = "Explain what an AI agent is in one sentence."
 def main() -> None:
     """Initialize a DeepAgents graph and invoke it with a fixed query."""
     load_example_environment()
-    require_environment_variable("OPENAI_API_KEY")
+    require_environment_variable("OPENROUTER_API_KEY")
     model = os.getenv("DEEPAGENTS_OPENAI_MODEL") or os.getenv(
-        "GL_AGENT_OPENAI_MODEL", "openai:gpt-4.1-mini"
+        "GL_AGENT_OPENAI_MODEL", "openrouter:openai/gpt-6-luna"
     )
 
     agent = create_deep_agent(

@@ -12,8 +12,8 @@ from shared.config import load_example_environment, require_environment_variable
 def main() -> None:
     """Create an agent from its name, system prompt and model."""
     load_example_environment()
-    require_environment_variable("OPENAI_API_KEY")
-    model = os.getenv("GL_AGENT_OPENAI_MODEL", "openai:gpt-4.1-mini")
+    require_environment_variable("OPENROUTER_API_KEY")
+    model = os.getenv("GL_AGENT_OPENAI_MODEL", "openrouter:openai/gpt-6-luna")
 
     agent = Agent(
         name="definition-example",

@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-import os
 
 from glaip_sdk import Agent
+from glaip_sdk.models import Model
 
 from shared.config import (
     SHARED_ROOT,
@@ -23,7 +23,12 @@ QUERY = (
 def main() -> None:
     """Enable the read_image tool and register the local image attachment."""
     load_example_environment()
-    require_environment_variable("OPENAI_API_KEY")
+    api_key = require_environment_variable("OPENROUTER_API_KEY")
+    model = Model(
+        id="openrouter/openai/gpt-6-luna",
+        credentials=api_key,
+        base_url="https://openrouter.ai/api/v1",
+    )
     if not IMAGE_PATH.is_file():
         raise SystemExit(f"Place an image at {IMAGE_PATH} before running this example.")
 
@@ -34,7 +39,7 @@ def main() -> None:
             "call read_image using the registered attachment filename as its "
             "image argument, not the host filesystem path."
         ),
-        model=os.getenv("OPENAI_MODEL", "openai/gpt-4.1-mini"),
+        model=model,
         filesystem=False,
         agent_config={"vision": True},
     )

@@ -22,7 +22,7 @@ QUERY = (
 def main() -> None:
     """Run a DeepAgents agent with GL Agent's PII middleware."""
     load_example_environment()
-    model = os.getenv("GL_AGENT_OPENAI_MODEL", "openai:gpt-4.1-mini")
+    model = os.getenv("GL_AGENT_OPENAI_MODEL", "openrouter:openai/gpt-6-luna")
 
     contact_lookup = MockContactLookupTool()
     ner_recognizer = GDPLabsNerApiRemoteRecognizer(

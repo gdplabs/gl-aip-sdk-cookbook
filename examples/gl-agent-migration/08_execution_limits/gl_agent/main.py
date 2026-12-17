@@ -17,8 +17,8 @@ RUN_CONFIG = {"recursion_limit": 20}
 def main() -> None:
     """Run with a per-invocation cap on LangGraph steps."""
     load_example_environment()
-    require_environment_variable("OPENAI_API_KEY")
-    model = os.getenv("GL_AGENT_OPENAI_MODEL", "openai:gpt-4.1-mini")
+    require_environment_variable("OPENROUTER_API_KEY")
+    model = os.getenv("GL_AGENT_OPENAI_MODEL", "openrouter:openai/gpt-6-luna")
 
     agent = Agent(
         name="execution-limits-example",

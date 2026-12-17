@@ -21,12 +21,12 @@ QUERY = "Use read_file on /files/urban_tree_pilot.txt to answer: How much cooler
 def main() -> None:
     """Create a DeepAgents agent with read access to the shared fixture."""
     load_example_environment()
-    require_environment_variable("OPENAI_API_KEY")
+    require_environment_variable("OPENROUTER_API_KEY")
     if not FILE_PATH.is_file():
         raise SystemExit(f"Expected the sample text file at {FILE_PATH}.")
 
     model = os.getenv("DEEPAGENTS_OPENAI_MODEL") or os.getenv(
-        "GL_AGENT_OPENAI_MODEL", "openai:gpt-4.1-mini"
+        "GL_AGENT_OPENAI_MODEL", "openrouter:openai/gpt-6-luna"
     )
     agent = create_deep_agent(
         model=model,

@@ -13,8 +13,8 @@ from shared.tools.knowledge_base import KnowledgeBaseSearchTool
 def main() -> None:
     """Run a research question against the custom tool."""
     load_example_environment()
-    require_environment_variable("OPENAI_API_KEY")
-    model = os.getenv("GL_AGENT_OPENAI_MODEL", "openai:gpt-4.1-mini")
+    require_environment_variable("OPENROUTER_API_KEY")
+    model = os.getenv("GL_AGENT_OPENAI_MODEL", "openrouter:openai/gpt-6-luna")
 
     agent = Agent(
         name="custom-tool-example",

@@ -49,7 +49,7 @@ async def run_with_approvals(agent, agent_input, config):
 async def main() -> None:
     """Invoke the agent and handle its local approval prompt."""
     load_example_environment()
-    model = os.getenv("GL_AGENT_OPENAI_MODEL", "openai:gpt-4.1-mini")
+    model = os.getenv("GL_AGENT_OPENAI_MODEL", "openrouter:openai/gpt-6-luna")
 
     approval = HumanInTheLoopMiddleware(
         interrupt_on={

@@ -14,9 +14,9 @@ from shared.config import MOCK_MCP_URL, load_example_environment, require_enviro
 async def main() -> None:
     """Load MCP tools and run a research question."""
     load_example_environment()
-    require_environment_variable("OPENAI_API_KEY")
+    require_environment_variable("OPENROUTER_API_KEY")
     token = require_environment_variable("MOCK_MCP_TOKEN")
-    model = os.getenv("GL_AGENT_OPENAI_MODEL", "openai:gpt-4.1-mini")
+    model = os.getenv("GL_AGENT_OPENAI_MODEL", "openrouter:openai/gpt-6-luna")
 
     client = MultiServerMCPClient(
         {

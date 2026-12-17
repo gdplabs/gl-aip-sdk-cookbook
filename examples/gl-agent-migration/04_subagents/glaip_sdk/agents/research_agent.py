@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 from glaip_sdk import Agent
+from glaip_sdk.models import Model
 
 from shared.tools.knowledge_base import KnowledgeBaseSearchTool
 
 
-def build_research_agent(*, model: str) -> Agent:
+def build_research_agent(*, model: Model) -> Agent:
     """Build a research agent with the shared mock knowledge-base tool."""
     return Agent(
         name="research-agent",

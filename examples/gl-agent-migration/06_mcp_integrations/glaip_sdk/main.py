@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-import os
 
 from glaip_sdk import Agent, MCP
+from glaip_sdk.models import Model
 
 from shared.config import MOCK_MCP_URL, load_example_environment, require_environment_variable
 
@@ -12,9 +12,13 @@ from shared.config import MOCK_MCP_URL, load_example_environment, require_enviro
 def main() -> None:
     """Run a query using the mock web-search MCP."""
     load_example_environment()
-    require_environment_variable("OPENAI_API_KEY")
+    api_key = require_environment_variable("OPENROUTER_API_KEY")
+    model = Model(
+        id="openrouter/openai/gpt-6-luna",
+        credentials=api_key,
+        base_url="https://openrouter.ai/api/v1",
+    )
     token = require_environment_variable("MOCK_MCP_TOKEN")
-    model = os.getenv("OPENAI_MODEL", "openai/gpt-4.1-mini")
 
     web_search = MCP(
         name="mock-web-search",

@@ -15,8 +15,8 @@ QUERY = "What name should you use for me, and what dining preference did I menti
 def main() -> None:
     """Run a follow-up query with one prior user/assistant exchange."""
     load_example_environment()
-    require_environment_variable("OPENAI_API_KEY")
-    model = os.getenv("GL_AGENT_OPENAI_MODEL", "openai:gpt-4.1-mini")
+    require_environment_variable("OPENROUTER_API_KEY")
+    model = os.getenv("GL_AGENT_OPENAI_MODEL", "openrouter:openai/gpt-6-luna")
 
     agent = Agent(
         name="conversation-history-example",

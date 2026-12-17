@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 from glaip_sdk import Agent
+from glaip_sdk.models import Model
 
 
-def build_report_agent(*, model: str) -> Agent:
+def build_report_agent(*, model: Model) -> Agent:
     """Build a report writer with its format instructions in the prompt."""
     return Agent(
         name="report-agent",

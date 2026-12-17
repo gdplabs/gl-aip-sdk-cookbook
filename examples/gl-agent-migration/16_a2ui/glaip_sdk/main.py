@@ -16,9 +16,8 @@ def main() -> None:
     """Run the A2UI-enabled agent locally and print the UI payload."""
     load_example_environment()
     api_key = require_environment_variable("OPENROUTER_API_KEY")
-    model_name = require_environment_variable("OPENROUTER_MODEL")
     model = Model(
-        id=f"openrouter/{model_name}",
+        id="openrouter/openai/gpt-6-luna",
         credentials=api_key,
         base_url=OPENROUTER_BASE_URL,
     )

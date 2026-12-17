@@ -13,7 +13,7 @@ from shared.config import (
 
 
 QUERY = "Explain what an AI agent is in one sentence."
-FALLBACK_MODEL_NAME = "openai/gpt-4.1-mini"
+FALLBACK_MODEL_NAME = "openai/gpt-6-luna"
 
 
 def main() -> None:

@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-import os
 
 from glaip_sdk import Agent
+from glaip_sdk.models import Model
 from glaip_sdk.skills import Skill
 
 from shared.config import SHARED_ROOT, load_example_environment, require_environment_variable
@@ -23,8 +23,12 @@ SAMPLE_EVIDENCE = (
 def main() -> None:
     """Write a report from supplied evidence using the shared skill."""
     load_example_environment()
-    require_environment_variable("OPENAI_API_KEY")
-    model = os.getenv("OPENAI_MODEL", "openai/gpt-4.1-mini")
+    api_key = require_environment_variable("OPENROUTER_API_KEY")
+    model = Model(
+        id="openrouter/openai/gpt-6-luna",
+        credentials=api_key,
+        base_url="https://openrouter.ai/api/v1",
+    )
 
     agent = Agent(
         name="skills-example",

@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-import os
 
 from glaip_sdk import Agent
+from glaip_sdk.models import Model
 from glaip_sdk.models.filesystem import LocalDiskConfig
 
 from shared.config import (
@@ -21,7 +21,12 @@ QUERY = "Use read_file on /files/urban_tree_pilot.txt to answer: How much cooler
 def main() -> None:
     """Give the local filesystem backend access to the shared fixture."""
     load_example_environment()
-    require_environment_variable("OPENAI_API_KEY")
+    api_key = require_environment_variable("OPENROUTER_API_KEY")
+    model = Model(
+        id="openrouter/openai/gpt-6-luna",
+        credentials=api_key,
+        base_url="https://openrouter.ai/api/v1",
+    )
     if not FILE_PATH.is_file():
         raise SystemExit(f"Expected the sample text file at {FILE_PATH}.")
 
@@ -31,7 +36,7 @@ def main() -> None:
             "Answer from local files only when you have read them with read_file. "
             "Do not guess if a file cannot be read."
         ),
-        model=os.getenv("OPENAI_MODEL", "openai/gpt-4.1-mini"),
+        model=model,
         filesystem=LocalDiskConfig(base_directory=str(SHARED_ROOT)),
     )
 

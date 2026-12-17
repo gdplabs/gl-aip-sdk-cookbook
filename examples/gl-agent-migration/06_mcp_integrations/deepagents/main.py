@@ -22,10 +22,10 @@ QUERY = "Search mock sources about hybrid retrieval for RAG."
 async def main() -> None:
     """Load MCP tools and run a research query with a DeepAgents graph."""
     load_example_environment()
-    require_environment_variable("OPENAI_API_KEY")
+    require_environment_variable("OPENROUTER_API_KEY")
     token = require_environment_variable("MOCK_MCP_TOKEN")
     model = os.getenv("DEEPAGENTS_OPENAI_MODEL") or os.getenv(
-        "GL_AGENT_OPENAI_MODEL", "openai:gpt-4.1-mini"
+        "GL_AGENT_OPENAI_MODEL", "openrouter:openai/gpt-6-luna"
     )
 
     client = MultiServerMCPClient(

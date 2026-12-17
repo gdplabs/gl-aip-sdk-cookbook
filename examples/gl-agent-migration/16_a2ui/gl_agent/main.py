@@ -16,7 +16,7 @@ QUERY = "Create an A2UI card titled Hardware support with hardware@example.org a
 def main() -> None:
     """Invoke the local agent and print its display text and UI batch."""
     load_example_environment()
-    model = os.getenv("GL_AGENT_OPENAI_MODEL", "openai:gpt-4.1-mini")
+    model = os.getenv("GL_AGENT_OPENAI_MODEL", "openrouter:openai/gpt-6-luna")
 
     agent = create_deep_agent(
         model=model,

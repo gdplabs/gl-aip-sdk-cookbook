@@ -14,8 +14,8 @@ QUERY = "What is the status of order ORD-0500?"
 
 def main() -> None:
     load_example_environment()
-    require_environment_variable("OPENAI_API_KEY")
-    model = os.getenv("GL_AGENT_OPENAI_MODEL", "openai:gpt-4.1-mini")
+    require_environment_variable("OPENROUTER_API_KEY")
+    model = os.getenv("GL_AGENT_OPENAI_MODEL", "openrouter:openai/gpt-6-luna")
     agent = create_deep_agent(
         name="gl-agent-tool-output-eviction",
         model=model,

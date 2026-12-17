@@ -35,18 +35,19 @@ Use Python 3.12 or 3.13. From this directory:
 
 ```bash
 cp .env.example .env
-# Set OPENAI_API_KEY and choose the model values if needed.
+# Set OPENROUTER_API_KEY and choose the model values if needed.
 # MOCK_MCP_TOKEN is a pre-shared local demo token, not an OAuth login flow.
-uv sync --extra gl-agent --extra pii-masking --extra a2ui
+uv sync --extra gl-agent --extra openrouter --extra pii-masking --extra a2ui
 ```
 
 The GLAIP SDK's `local` extra adds browser and document-loader integrations;
 these examples do not use them, so the project leaves that extra out to keep
 the GL Agent privacy dependencies compatible in the same environment.
 
-The OpenRouter provider-routing examples also need the OpenRouter integration
-package. Add `--extra openrouter` when running them, and set
-`OPENROUTER_API_KEY` and `OPENROUTER_MODEL` in `.env`.
+The default GL Agent and DeepAgents model is `openrouter:openai/gpt-6-luna`.
+The GLAIP SDK examples configure the equivalent OpenRouter model directly. Set
+`OPENROUTER_API_KEY` in `.env`. The provider-routing and model-fallback examples
+also read `OPENROUTER_MODEL` from `.env`.
 
 ```dotenv
 OPENROUTER_API_KEY=your-openrouter-api-key
@@ -58,14 +59,14 @@ Run any example from this directory. The `PYTHONPATH=.` prefix makes the
 
 ```bash
 PYTHONPATH=. uv run python 01_agent_definition/glaip_sdk/main.py
-PYTHONPATH=. uv run --extra gl-agent python 01_agent_definition/gl_agent/main.py
-PYTHONPATH=. uv run --extra gl-agent python 01_agent_definition/deepagents/main.py
+PYTHONPATH=. uv run --extra gl-agent --extra openrouter python 01_agent_definition/gl_agent/main.py
+PYTHONPATH=. uv run --extra gl-agent --extra openrouter python 01_agent_definition/deepagents/main.py
 ```
 
-Replace the paths above to run a different capability. The GLAIP SDK uses
-`OPENAI_MODEL` (`openai/gpt-4.1-mini` by default); gl-agent uses
-`GL_AGENT_OPENAI_MODEL`; direct DeepAgents uses `DEEPAGENTS_OPENAI_MODEL` when
-set, otherwise it falls back to `GL_AGENT_OPENAI_MODEL`.
+Replace the paths above to run a different capability. The basic GLAIP SDK
+examples use `openrouter/openai/gpt-6-luna`; gl-agent uses
+`GL_AGENT_OPENAI_MODEL`, and direct DeepAgents uses `DEEPAGENTS_OPENAI_MODEL`
+when set, otherwise it falls back to `GL_AGENT_OPENAI_MODEL`.
 
 Run the OpenRouter provider-routing examples from this directory:
 
@@ -92,7 +93,7 @@ PYTHONPATH=. uv run --extra gl-agent --extra openrouter python 10_model_fallback
 ```
 
 These examples use `OPENROUTER_MODEL` as the primary model, pinned to
-`relace/fp4`, and `openai/gpt-4.1-mini` through OpenRouter as the fallback.
+`relace/fp4`, and `openai/gpt-6-luna` through OpenRouter as the fallback.
 DeepAgents and gl-agent add LangChain's `ModelFallbackMiddleware` to the graph;
 GLAIP SDK receives the ordered list through `Agent(model=[...])`. Each approach
 tries the fallback after an eligible primary model failure. The OpenRouter pin
@@ -113,8 +114,8 @@ In another terminal, run `06_mcp_integrations`:
 
 ```bash
 PYTHONPATH=. uv run python 06_mcp_integrations/glaip_sdk/main.py
-PYTHONPATH=. uv run --extra gl-agent python 06_mcp_integrations/gl_agent/main.py
-PYTHONPATH=. uv run --extra gl-agent python 06_mcp_integrations/deepagents/main.py
+PYTHONPATH=. uv run --extra gl-agent --extra openrouter python 06_mcp_integrations/gl_agent/main.py
+PYTHONPATH=. uv run --extra gl-agent --extra openrouter python 06_mcp_integrations/deepagents/main.py
 ```
 
 The GLAIP SDK example attaches an `MCP` definition to the agent. Both
@@ -128,8 +129,8 @@ follow-up question:
 
 ```bash
 PYTHONPATH=. uv run python 07_conversational_history/glaip_sdk/main.py
-PYTHONPATH=. uv run --extra gl-agent python 07_conversational_history/gl_agent/main.py
-PYTHONPATH=. uv run --extra gl-agent python 07_conversational_history/deepagents/main.py
+PYTHONPATH=. uv run --extra gl-agent --extra openrouter python 07_conversational_history/gl_agent/main.py
+PYTHONPATH=. uv run --extra gl-agent --extra openrouter python 07_conversational_history/deepagents/main.py
 ```
 
 The GLAIP SDK example passes prior messages through `chat_history`. The gl-agent
@@ -142,8 +143,8 @@ These examples use the shared mock knowledge-base tool and run locally:
 
 ```bash
 PYTHONPATH=. uv run python 08_execution_limits/glaip_sdk/main.py
-PYTHONPATH=. uv run --extra gl-agent python 08_execution_limits/gl_agent/main.py
-PYTHONPATH=. uv run --extra gl-agent python 08_execution_limits/deepagents/main.py
+PYTHONPATH=. uv run --extra gl-agent --extra openrouter python 08_execution_limits/gl_agent/main.py
+PYTHONPATH=. uv run --extra gl-agent --extra openrouter python 08_execution_limits/deepagents/main.py
 ```
 
 The GLAIP SDK example sets a 45-second whole-run timeout and `step_limit_config`
@@ -157,8 +158,8 @@ The examples read the JPEG image at `shared/images/shared.jpeg`. Run them with:
 
 ```bash
 PYTHONPATH=. uv run python 11_vision/glaip_sdk/main.py
-PYTHONPATH=. uv run --extra gl-agent python 11_vision/gl_agent/main.py
-PYTHONPATH=. uv run --extra gl-agent python 11_vision/deepagents/main.py
+PYTHONPATH=. uv run --extra gl-agent --extra openrouter python 11_vision/gl_agent/main.py
+PYTHONPATH=. uv run --extra gl-agent --extra openrouter python 11_vision/deepagents/main.py
 ```
 
 The GLAIP SDK example registers the host file with `Agent.run(files=[...])`,
@@ -176,8 +177,8 @@ The examples all read `shared/files/urban_tree_pilot.txt` with `read_file`:
 
 ```bash
 PYTHONPATH=. uv run python 12_file_reading/glaip_sdk/main.py
-PYTHONPATH=. uv run --extra gl-agent python 12_file_reading/gl_agent/main.py
-PYTHONPATH=. uv run --extra gl-agent python 12_file_reading/deepagents/main.py
+PYTHONPATH=. uv run --extra gl-agent --extra openrouter python 12_file_reading/gl_agent/main.py
+PYTHONPATH=. uv run --extra gl-agent --extra openrouter python 12_file_reading/deepagents/main.py
 ```
 
 GLAIP SDK uses `LocalDiskConfig` rooted at `shared/`; DeepAgents uses
@@ -193,7 +194,7 @@ read the evicted file instead of relying on the preview.
 
 ```bash
 PYTHONPATH=. uv run python 13_tool_output_eviction/glaip_sdk/main.py
-PYTHONPATH=. uv run --extra gl-agent python 13_tool_output_eviction/gl_agent/main.py
+PYTHONPATH=. uv run --extra gl-agent --extra openrouter python 13_tool_output_eviction/gl_agent/main.py
 ```
 
 GLAIP SDK enables its filesystem middleware with `filesystem=True`; oversized
@@ -211,11 +212,12 @@ PYTHONPATH=. uv run python 14_artifacts/glaip_sdk/main.py
 PYTHONPATH=. uv run --extra gl-agent --extra openrouter python 14_artifacts/gl_agent/main.py
 ```
 
-The GLAIP SDK sample uses `OPENROUTER_API_KEY` and `OPENROUTER_MODEL`, then
-uses `trace=True` to read artifact records from `AgentRunResult.events`.
-The GL Agent sample uses `GL_AGENT_OPENAI_MODEL` and collects its `ToolArtifact`
-files with `ArtifactCallbackHandler`. Both decode and print the file contents;
-the GL Agent sample constructs the agent directly with `create_deep_agent`.
+Both samples use OpenRouter with `openai/gpt-6-luna`. The GLAIP SDK sample
+configures that model and uses `OPENROUTER_API_KEY`, then uses `trace=True` to read artifact records from
+`AgentRunResult.events`. The GL Agent sample reads `GL_AGENT_OPENAI_MODEL`
+(default `openrouter:openai/gpt-6-luna`) and collects its `ToolArtifact` files
+with `ArtifactCallbackHandler`. Both decode and print the file contents; the GL
+Agent sample constructs the agent directly with `create_deep_agent`.
 
 ## Run the PII-masking examples
 
@@ -225,7 +227,7 @@ lookup tool. Set `NER_API_URL` to the GDPLabs NER `/analyze` endpoint and
 
 ```bash
 PYTHONPATH=. uv run python 15_pii_masking/glaip_sdk/main.py
-PYTHONPATH=. uv run --extra gl-agent --extra pii-masking python 15_pii_masking/gl_agent/main.py
+PYTHONPATH=. uv run --extra gl-agent --extra openrouter --extra pii-masking python 15_pii_masking/gl_agent/main.py
 ```
 
 GLAIP SDK enables masking through `agent_config={"enable_pii": True}`. GL
@@ -249,8 +251,9 @@ PYTHONPATH=. uv run --extra gl-agent --extra a2ui --extra openrouter python 16_a
 ```
 
 Both scripts ask for the same contact card and print the returned UI payload.
-The GLAIP SDK example uses `OPENROUTER_MODEL` and `OPENROUTER_API_KEY`; the
-GL Agent example reads its model from `GL_AGENT_OPENAI_MODEL`.
+Both examples use OpenRouter; the GLAIP SDK configures
+`openrouter/openai/gpt-6-luna`, and the GL Agent example reads its model from
+`GL_AGENT_OPENAI_MODEL`.
 GLAIP SDK reads `metadata.a2ui_content` from the final response event using
 schema 0.9. GL Agent reads `response_metadata["a2ui"]` from the final message
 and is configured to use schema 0.9 as well. GL Agent marks this version as
@@ -281,13 +284,13 @@ direct `create_deep_agent` example also shows its local approval flow.
 
 ## Run the subagent example
 
-The subagent example needs only the OpenAI key; it uses the shared mock
+The subagent example needs only the OpenRouter key; it uses the shared mock
 knowledge-base tool and does not start an MCP server:
 
 ```bash
 PYTHONPATH=. uv run python 04_subagents/glaip_sdk/main.py
-PYTHONPATH=. uv run --extra gl-agent python 04_subagents/gl_agent/main.py
-PYTHONPATH=. uv run --extra gl-agent python 04_subagents/deepagents/main.py
+PYTHONPATH=. uv run --extra gl-agent --extra openrouter python 04_subagents/gl_agent/main.py
+PYTHONPATH=. uv run --extra gl-agent --extra openrouter python 04_subagents/deepagents/main.py
 ```
 
 ## What the examples show
